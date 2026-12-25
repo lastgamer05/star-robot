@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>별을 본 로봇</title>
+    <meta
+      name="claude:search"
+      content="별을 본 로봇: 브라우저에서 하는 3D 액션 게임 프로토타입. 고철처리장에 버려진 투구 머리 로봇을 움직여 발밑 분사로 대시하고, 피스톤 팔로 수거 로봇과 싸우고, 파란 조각을 모아 굴뚝을 멈추면 은하수가 열린다. 스팀펑크 로우폴리 그림체, 위에서 내려다보는 시점."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap"
+    />
+    <script type="module" crossorigin src="./assets/index-B84UG7F8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-S582WOoQ.css">
+  </head>
+  <body>
+    <canvas id="c" tabindex="-1" aria-label="게임 화면"></canvas>
+
+    <section id="title" class="fade">
+      <h1>별을 본 로봇</h1>
+      <p>아름답다고 말한 로봇이 버려졌다.<br />다시 한번, 그 하늘을 보고 싶다.</p>
+      <dl id="keys">
+        <dt>이동</dt>
+        <dd>WASD 또는 방향키</dd>
+        <dt>공격</dt>
+        <dd>마우스 클릭 또는 J</dd>
+        <dt>대시</dt>
+        <dd>스페이스</dd>
+      </dl>
+      <button class="go" id="start" disabled>불러오는 중</button>
+    </section>
+
+    <div id="hud" class="fade off" aria-hidden="true">
+      <div id="hp"><i></i><i></i><i></i><i></i></div>
+      <div id="sh"><i></i><i></i><i></i></div>
+    </div>
+    <button id="mute">소리 끄기</button>
+    <div id="guide" class="off" aria-hidden="true"></div>
+    <div id="pad">
+      <div id="stick"><b></b></div>
+      <button id="bA">공격</button><button id="bD">대시</button>
+    </div>
+    <section id="end" class="fade off">
+      <button class="go" id="again" disabled>처음부터 다시</button>
+    </section>
+    <div id="skip" class="fade off"><kbd></kbd>건너뛰기</div>
+    <div id="black" class="off"></div>
+
+    <script>
+      addEventListener(
+        'error',
+        e => {
+          const b = document.getElementById('start');
+          if (b.disabled && !window.GAME) {
+            b.textContent = '게임을 불러오지 못했어. 새로고침해 줘';
+          }
+        },
+        true,
+      );
+    </script>
+  </body>
+</html>
